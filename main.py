@@ -2,6 +2,10 @@ from moviepy import VideoFileClip, concatenate_videoclips, TextClip, CompositeVi
 from gtts import gTTS
 import time
 from textos import narrativas
+import os
+from datetime import datetime
+import re
+import unicodedata
 
 # Texto com encoding UTF-8
 texto = narrativas["padrao"]
@@ -20,7 +24,7 @@ duracao_total = audio_clip.duration
 
 # Ajuste mais preciso do tempo por palavra com compensação
 tempo_medio = duracao_total / len(palavras)
-fator_compensacao = 1.02
+fator_compensacao = 1.01
 
 duracao_por_palavra = []
 for i, palavra in enumerate(palavras):
@@ -43,38 +47,38 @@ for i, palavra in enumerate(palavras):
 fator_normalizacao = duracao_total / sum(duracao_por_palavra)
 duracao_por_palavra = [d * fator_normalizacao for d in duracao_por_palavra]
 
+def remover_pontuacao(texto):
+    return ''.join(
+        c for c in texto
+        if not unicodedata.category(c).startswith('P')
+    )
 
-# Cria um clip para cada palavra
 clips = []
 current_time = 0
 for i, palavra in enumerate(palavras):
+    palavra_visivel = remover_pontuacao(palavra)
+    
     clip = TextClip(
-        text=palavra.upper(),
-        size=(720, 480),
+        text=palavra_visivel.upper(),
+        size=(1080, 1920),
         color='white',
         bg_color='black',
         font_size=60,
         method='caption',
         font='C:/Windows/Fonts/segoeui.ttf',
-        stroke_color='green',  # Adiciona borda cinza
-        stroke_width=3,  # Espessura da borda
-        )
-    
-   
-    # Define duração
+        stroke_color='purple',
+        stroke_width=3,
+    )
+
     clip = clip.with_duration(duracao_por_palavra[i])
-    
-    # Adiciona efeito de zoom
+
     def zoom(t):
-        # Começa com zoom 0.9 e termina em 1.1 (zoom in)
         zoom_inicial = 0.9
         zoom_final = 1.1
         return zoom_inicial + (zoom_final - zoom_inicial) * t / clip.duration
-    
-    clip = clip.resized(zoom)  # Aplica o efeito de zoom
+
+    clip = clip.resized(zoom)
     clip = clip.with_start(current_time)
-    
-    # Centraliza o clip (corrigido de set_position para with_position)
     clip = clip.with_position('center')
     
     current_time += duracao_por_palavra[i]
@@ -91,15 +95,25 @@ final_clip = CompositeVideoClip([background] + clips)
 final_clip = final_clip.with_duration(duracao_total)
 final_clip = final_clip.with_audio(audio_clip)
 
-# Gera o vídeo com configurações específicas de áudio
-final_clip.write_videofile("video_final.mp4", 
-                          fps=24,
-                          codec='libx264',
-                          audio_codec='aac',
-                          temp_audiofile="temp-audio.m4a",
-                          remove_temp=True,
-                          audio=True)  # Forçando inclusão do áudio
 
+# Pasta onde quer salvar
+pasta_saida = r"C:\Users\Gio.S\\"
+os.makedirs(pasta_saida, exist_ok=True)
+
+# Nome do arquivo com data/hora
+nome_arquivo = datetime.now().strftime("video_%Y%m%d_%H%M%S.mp4")
+
+# Caminho completo
+caminho_saida = os.path.join(pasta_saida, nome_arquivo)
+
+# Depois, na hora de salvar:
+final_clip.write_videofile(caminho_saida, 
+                         fps=30,
+                         codec='libx264',
+                         audio_codec='aac',
+                         temp_audiofile="temp-audio.m4a",
+                         remove_temp=True,
+                         audio=True)
 # Fecha os clips para liberar recursos
 audio_clip.close()
 final_clip.close()
