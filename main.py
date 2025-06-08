@@ -1,9 +1,10 @@
 from moviepy import VideoFileClip, concatenate_videoclips, TextClip, CompositeVideoClip, AudioFileClip, ColorClip
 from gtts import gTTS
 import time
+from textos import narrativas
 
 # Texto com encoding UTF-8
-texto = "Tu suerte está a punto de cambiar. Sí, lo sientes, ¿verdad? Algo en el aire, en tu alma... te dice que este no es un día cualquiera. Porque no lo es. Este momento que estás viviendo ahora… es una señal. El universo no te trajo hasta aquí por casualidad. Dale me gusta a este video, activa tu energía positiva, permite que la rueda del destino gire a tu favor. Has superado mucho. Lo sé. Nadie ve tus batallas, pero estás aquí. Y eso ya lo dice todo. No estás solo en este viaje. Miles están despertando. Y tú también estás empezando a recordar quién eres.Esta es tu oportunidad. No la ignores. Respira profundo... siente el cambio. Porque a partir de ahora... todo comienza a alinearse para ti. ¿Lo sentiste? Entonces no te detengas. Sigue. Porque el milagro... ya empezó."
+texto = narrativas["padrao"]
 palavras = texto.split()
 
 # Substitua o bloco de geração do áudio
@@ -48,14 +49,17 @@ clips = []
 current_time = 0
 for i, palavra in enumerate(palavras):
     clip = TextClip(
-        text=palavra.upper(),  # Convertendo para CAPS LOCK
+        text=palavra.upper(),
         size=(720, 480),
         color='white',
         bg_color='black',
         font_size=60,
         method='caption',
-        font='C:/Windows/Fonts/segoeui.ttf'
-    )
+        font='C:/Windows/Fonts/segoeui.ttf',
+        stroke_color='green',  # Adiciona borda cinza
+        stroke_width=3,  # Espessura da borda
+        )
+    
    
     # Define duração
     clip = clip.with_duration(duracao_por_palavra[i])
