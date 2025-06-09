@@ -13,7 +13,7 @@ palavras = texto.split()
 
 # Substitua o bloco de geração do áudio
 tts = gTTS(text=texto, 
-           lang='es',  # es para espanhol
+           lang='es-us',  # es para espanhol
            slow=False,
            tld='com.mx')  # servidor mexicano geralmente tem boa qualidade
 tts.save("audio.mp3")
@@ -85,7 +85,7 @@ for i, palavra in enumerate(palavras):
     clips.append(clip)
 
 # Cria um fundo preto com a duração total
-background = ColorClip(size=(720, 480), color=(0,0,0))
+background = ColorClip(size=(1080, 1920), color=(0,0,0))
 background = background.with_duration(audio_clip.duration)
 
 # Combina o fundo com os clips de texto
@@ -97,7 +97,7 @@ final_clip = final_clip.with_audio(audio_clip)
 
 
 # Pasta onde quer salvar
-pasta_saida = r"C:\Users\Gio.S\\"
+pasta_saida = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(pasta_saida, exist_ok=True)
 
 # Nome do arquivo com data/hora
