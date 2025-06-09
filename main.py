@@ -66,8 +66,8 @@ for i, palavra in enumerate(palavras):
         font_size=60,
         method='caption',
         font='C:/Windows/Fonts/segoeui.ttf',
-        stroke_color='purple',
-        stroke_width=3,
+        stroke_color='gold',
+        stroke_width=2,
     )
 
     clip = clip.with_duration(duracao_por_palavra[i])
