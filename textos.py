@@ -1,3 +1,7 @@
 narrativas = {
-    "padrao": """La oscuridad interior se agitaba como un océano en tormenta. Sentías tu ser fragmentado, un susurro persistente que pedía más, un vacío que no conocía límite. Pero ahí estuvo, emergiendo de la quietud: un recuerdo, un instante, una simple palabra que resonó contundente. Fue el comienzo, un eco que despertó en lo más profundo de ti. Tu autoestima era una tierra seca, pero ahora sentías una llanura de posibilidades abierta. Esta transformación espiritual no es un fin, sino un despertar, un flujo hacia tu ser verdadero. Tu energía interna crece con cada paso. Respira hondo, siente esa fuerza naciente, porque este viaje hacia ti mismo te ha guiado hasta aquí. Ahora solo debes seguir."""
+    "padrao": """La noche envuelve tu ser, pero una luz nueva empieza a crecer dentro de ti. Notas cómo la energía dormida se despierta, quietas corrientes de poder fluyen a través de tus huesos y tu piel. No es algo visible, pero lo sientes, una increíble vitalidad despertando. Tu autoestima, rota por siglos de dudas, comienza a curarse bajo la guía de esta fortaleza interior emergente.
+
+Recuerda quién eres, no solo lo que pareces. Tu transformación espiritual, tan silenciosa como poderosa, está en marcha. Une tu respiración al flujo cósmico, siente el despertar de tu esencia auténtica.
+
+El camino continúa, y cada paso escritura tu viaje único hacia la plenitud y el armonioso despertar."""
 }
