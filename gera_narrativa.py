@@ -9,12 +9,7 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # Prompt fixo (você pode variar esse texto para gerar versões diferentes)
 prompt = (
-    "Escribe una narrativa corta, profunda y emocional en español, con un tono místico e inspirador. "
-    "Debe hablar sobre transformación espiritual, energía interna, autoestima y despertar personal. "
-    "La narrativa será narrada en voz alta, por eso no debe contener emojis ni formato de redes sociales como hashtags o llamadas robóticas. "
-    "Debe tener un estilo similar a este ejemplo: "
-    "‘Tu destino está a punto de revelarse, lo sientes en el aire, una energía sutil que despierta tu alma…’. "
-    "Debe tener hasta 100 palabras y terminar com uma frase suave convidando a seguir el viaje espiritual."
+    "Crea una narrativa intensa, con lenguaje místico y exageradamente esotérico, como si fuera un mensaje cósmico o espiritual enviado directamente al espectador. La narrativa debe durar más de 61 segundos al ser leída, idealmente entre 60 y 65 segundos. Puede incluir referencias a astrología, energías, despertares espirituales, cambios de frecuencia, nuevos comienzos, alineación universal, señales del destino y transformación interior. El tono debe ser profundo e hipnótico. Es obligatorio incluir llamados a la acción como “dale like a este video”, “sígueme ahora” o “comparte esto con quien lo necesite”, integrados de forma natural al inicio o en la mitad del mensaje. Usa frases cortas, rítmicas y emocionalmente impactantes. Evita saltos de línea, guiones, emojis o cualquier formato visual. La respuesta debe ser continua, en una sola línea de texto. Idioma de salida: español. Disparador psicológico principal: Amor próprio e autoestima. Solo genera la narrativa. No expliques nada."
 )
 
 headers = {

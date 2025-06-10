@@ -1,7 +1,3 @@
 narrativas = {
-    "padrao": """La noche envuelve tu ser, pero una luz nueva empieza a crecer dentro de ti. Notas cómo la energía dormida se despierta, quietas corrientes de poder fluyen a través de tus huesos y tu piel. No es algo visible, pero lo sientes, una increíble vitalidad despertando. Tu autoestima, rota por siglos de dudas, comienza a curarse bajo la guía de esta fortaleza interior emergente.
-
-Recuerda quién eres, no solo lo que pareces. Tu transformación espiritual, tan silenciosa como poderosa, está en marcha. Une tu respiración al flujo cósmico, siente el despertar de tu esencia auténtica.
-
-El camino continúa, y cada paso escritura tu viaje único hacia la plenitud y el armonioso despertar."""
+    "padrao": """Despierta a la vibración ancestral que habitaba tu ser, el universo te mira con ojos de nébula y estrella, una alineación cósmica se forma alrededor de ti, el amor propio crece como un bosque sagrado. Siente la energía ascendente que limpia todas tus heridas pasadas, tu autoestima brilla con la luz de un milenario conocimiento, un despertar interior se avecina a tu paso. La espiral cósmica gira alrededor de tus sueños ocultos, traes el tesoro perdido de tu valiosa identidad. Dale like a este video si sientes la transformación comenzando en ti mismo ahora mismo. Sígueme ahora para más mensajes cósmicos y alineación universal, tu nuevo comienzo requiere visibilidad digital. Nuevos horizontes espirituales te esperan si compartes esto con alguien que esté también despertando. El despertar continúa, tus cambios de frecuencia están permitiendo la entrada de raíces etéreas en tu camino. Amor propio, eternidad crece desde tu interior, tu valor es un rayo que solo tú puedes desbloquear."""
 }
