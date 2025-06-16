@@ -120,7 +120,7 @@ def move_to_used(image_path):
 
 
 if __name__ == "__main__":
-    prompt = """A soft, inspirational cosmic scene representing inner transformation and attraction of abundance. Warm golden light softly enveloping an open path surrounded by floating orbs, blooming luminous flowers, gentle energy waves, celestial sparkles, and light particles moving upward. Background shows a sunrise over distant mountains or galaxy swirls in pastel tones. Elements of nature and light converge in a peaceful spiritual flow. No visible humans, only symbols of hope, alignment, and cosmic harmony. Vertical format, ultra detailed, dreamy cinematic lighting, high resolution, style of fantasy spiritual concept art. Colors: soft gold, lavender, sky blue, emerald green, white.
+    prompt = """A cosmic, mystical composition filled with glowing sacred symbols, floating crystal orbs, radiant constellations, and swirling golden energy waves. Celestial geometry patterns pulse with soft luminescence. The background features a deep starlit sky or a nebula cloud in vivid blues, purples, and golds. No humans or figures. The scene evokes themes of divine guidance, inner awakening, and universal connection. Designed with perfect symmetry, soft lighting, and a magical, ethereal atmosphere. Style: sacred geometry, astral surrealism, ultra-clean, high-resolution, generative art style. --no people, faces, animals --variation low
     """
     
     print("Iniciando geração...")

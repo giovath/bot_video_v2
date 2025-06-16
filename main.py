@@ -1,5 +1,6 @@
 from moviepy import VideoFileClip, concatenate_videoclips, TextClip, ImageClip, CompositeVideoClip, AudioFileClip, ColorClip
-from gtts import gTTS
+import edge_tts
+import asyncio
 import time
 from textos import narrativas
 import os
@@ -37,12 +38,21 @@ def criar_background(imagem_path, duracao):
 texto = narrativas["padrao"]
 palavras = texto.split()
 
-# Substitua o bloco de geração do áudio
-tts = gTTS(text=texto, 
-           lang='es-us',  # es para espanhol
-           slow=False,
-           tld='com.mx')  # servidor mexicano geralmente tem boa qualidade
-tts.save("audio.mp3")
+# Função assíncrona para gerar o áudio
+async def generate_speech():
+    print("Gerando áudio com Edge TTS...")
+    communicate = edge_tts.Communicate(
+        text=texto,
+        voice="es-MX-DaliaNeural",
+        rate="+0%",
+        volume="+0%"
+    )
+    await communicate.save("audio.mp3")
+    print("Áudio gerado com sucesso!")
+
+# Gera o áudio
+asyncio.run(generate_speech())
+
 
 audio_clip = AudioFileClip("audio.mp3")
 duracao_total = audio_clip.duration
@@ -56,13 +66,13 @@ duracao_por_palavra = []
 for i, palavra in enumerate(palavras):
     # Base duration
     if palavra.endswith(('.', '?', '!')):
-        duracao = tempo_medio * 1.7
+        duracao = tempo_medio * 1.8
     elif palavra.endswith(','):
-        duracao = tempo_medio * 1.2
+        duracao = tempo_medio * 1.3
     elif len(palavra) > 6:  # Palavras longas
-        duracao = tempo_medio * 1.1
+        duracao = tempo_medio * 1.2
     else:
-        duracao = tempo_medio * 0.9
+        duracao = tempo_medio * 0.85
     
     # Aplica compensação progressiva
     duracao *= (1 + (i / len(palavras)) * 0.1)
@@ -87,33 +97,16 @@ for i, palavra in enumerate(palavras):
     # Criação do texto com tamanho fixo de largura
     clip = TextClip(
         text=palavra_visivel.upper(),
-        size=(None, None),  # Largura fixa, altura automática
+        size=(1080, 200),  # Largura e altura automática
         color='white',
-        bg_color='black',
-        font_size=70,
-        method='label',  # Mudamos para 'label' que funciona melhor com o fundo
-        font='C:/Windows/Fonts/verdana.ttf',
-        stroke_color=None,
-        stroke_width=0
-    ).with_duration(duracao_por_palavra[i])
-    
-    # Pegamos o tamanho atual do clip
-    w, h = clip.size
-
-    # Aumentamos significativamente o padding
-    padding_h = int(w * 0.2)  # 20% da largura
-    padding_v = int(h * 0.5)  # 50% da altura
-    
-    # Criamos um fundo maior
-    bg = ColorClip(
-        size=(w + padding_h*2, h + padding_v*2),  # Multiplicamos por 2 para ter padding dos dois lados
-        color=(0, 0, 0)
+        bg_color=None,
+        font_size=60,
+        method='caption',  # Mudamos para 'label' que funciona melhor com o fundo
+        font='C:/Windows/Fonts/segoeuib.ttf',
+        stroke_color='black',
+        stroke_width=3
     ).with_duration(duracao_por_palavra[i])
 
-    # Combinamos o texto com o fundo
-    clip = CompositeVideoClip(
-        [bg, clip.with_position('center')]
-    )
 
     def zoom(t):
         zoom_inicial = 0.9
