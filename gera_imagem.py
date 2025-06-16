@@ -120,7 +120,7 @@ def move_to_used(image_path):
 
 
 if __name__ == "__main__":
-    prompt = """A cosmic, mystical composition filled with glowing sacred symbols, floating crystal orbs, radiant constellations, and swirling golden energy waves. Celestial geometry patterns pulse with soft luminescence. The background features a deep starlit sky or a nebula cloud in vivid blues, purples, and golds. No humans or figures. The scene evokes themes of divine guidance, inner awakening, and universal connection. Designed with perfect symmetry, soft lighting, and a magical, ethereal atmosphere. Style: sacred geometry, astral surrealism, ultra-clean, high-resolution, generative art style. --no people, faces, animals --variation low
+    prompt = """A majestic, mystical landscape filled with golden glowing treasures, ancient symbols of abundance, floating sacred relics, enchanted crystals, and radiant cosmic light. Hidden temples shimmer under auroras and starlit skies. Vast, surreal landscapes with floating islands, celestial waterfalls made of energy, and glowing runes carved into giant stones. The scene radiates wealth, wisdom, magic, and cosmic connection. Colors are vivid and luminous: deep purples, shimmering golds, vibrant blues. No humans, no animals. Perfect symmetry, high detail, ultra high resolution, cinematic lighting, sacred fantasy realism. --no people, faces, animals --variation low
     """
     
     print("Iniciando geração...")

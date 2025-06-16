@@ -104,7 +104,7 @@ for i, palavra in enumerate(palavras):
         method='caption',  # Mudamos para 'label' que funciona melhor com o fundo
         font='C:/Windows/Fonts/segoeuib.ttf',
         stroke_color='black',
-        stroke_width=3
+        stroke_width=2
     ).with_duration(duracao_por_palavra[i])
 
 
