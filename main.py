@@ -2,7 +2,7 @@ from moviepy import VideoFileClip, concatenate_videoclips, TextClip, ImageClip, 
 import edge_tts
 import asyncio
 import time
-from textos import narrativas
+from textos import escolher_narrativa
 import os
 from datetime import datetime
 import re
@@ -35,7 +35,7 @@ def criar_background(imagem_path, duracao):
         return ColorClip(size=(1080, 1920), color=(0, 0, 0)).set_duration(duracao)
     
 # Texto com encoding UTF-8
-texto = narrativas["padrao"]
+texto = escolher_narrativa()
 palavras = texto.split()
 
 # Função assíncrona para gerar o áudio
@@ -143,7 +143,7 @@ from gera_imagem import move_to_used
 move_to_used(caminho_imagem)
 
 # Pasta onde quer salvar
-pasta_saida = os.path.dirname(os.path.abspath(__file__))
+pasta_saida = r'C:\Users\Giovath\bot-postagens\videos_prontos'
 os.makedirs(pasta_saida, exist_ok=True)
 
 # Nome do arquivo com data/hora
