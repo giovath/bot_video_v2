@@ -79,16 +79,39 @@ def generate_image_openai(prompt):
     except Exception as e:
         print(f"Erro na OpenAI: {str(e)}")
         return None
+    
+def generate_image_huggingface(prompt):
+    print("Tentando gerar imagem com Hugging Face...")
+    HF_TOKEN = os.getenv("HUGGINGFACE_TOKEN")
+    api_url = "https://huggingface.co/stabilityai/stable-diffusion-3.5-large"
+    headers = {"Authorization": f"Bearer {HF_TOKEN}"}
+    payload = {"inputs": prompt}
+    try:
+        response = requests.post(api_url, headers=headers, json=payload)
+        print(f"Status Hugging Face: {response.status_code}")
+        if response.status_code == 200:
+            return response.content  # Retorna bytes da imagem
+        else:
+            print(f"Erro Hugging Face: {response.status_code} - {response.text}")
+            return None
+    except Exception as e:
+        print(f"Erro na Hugging Face: {str(e)}")
+        return None
 
 def generate_image(prompt):
-    # Tenta primeiro com Stability AI
+    # 1. Tenta Hugging Face
+    image_data = generate_image_huggingface(prompt)
+    if image_data:
+        return image_data
+
+    # 2. Tenta Stability AI
     image_data = generate_image_stability(prompt)
-    
-    # Se falhar, tenta com OpenAI
-    if image_data is None:
-        print("\nFallback: Stability AI falhou, tentando OpenAI...")
-        image_data = generate_image_openai(prompt)
-    
+    if image_data:
+        return image_data
+
+    # 3. Tenta OpenAI
+    print("\nFallback: Stability AI falhou, tentando OpenAI...")
+    image_data = generate_image_openai(prompt)
     return image_data
 
 
@@ -120,7 +143,7 @@ def move_to_used(image_path):
 
 
 if __name__ == "__main__":
-    prompt = """A majestic, mystical landscape filled with golden glowing treasures, ancient symbols of abundance, floating sacred relics, enchanted crystals, and radiant cosmic light. Hidden temples shimmer under auroras and starlit skies. Vast, surreal landscapes with floating islands, celestial waterfalls made of energy, and glowing runes carved into giant stones. The scene radiates wealth, wisdom, magic, and cosmic connection. Colors are vivid and luminous: deep purples, shimmering golds, vibrant blues. No humans, no animals. Perfect symmetry, high detail, ultra high resolution, cinematic lighting, sacred fantasy realism. --no people, faces, animals --variation low
+    prompt = """Digital illustration of a glowing mobile notification symbolizing a prize. A golden message popup with confetti, sparkles and radiant glow, floating on a dark gradient background. The design looks like a smartphone notification banner, but magical and premium. Shimmering gold and vibrant blue accents, clean minimal UI style, intuitive and celebratory. High detail, cinematic lighting, ultra sharp, 16:9 composition. No people, no animals, no faces. --style digital-painting --ar 16:9 --v 6 --style raw --quality 1 --no people, animals, faces
     """
     
     print("Iniciando geração...")

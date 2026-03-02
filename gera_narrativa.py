@@ -5,27 +5,57 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-async def gerar_nova_narrativa():
+def gerar_nova_narrativa():
     """Gera uma nova narrativa e atualiza o arquivo textos.py"""
     try:
         load_dotenv()
         API_KEY = os.getenv("OPENROUTER_API_KEY")
+        if not API_KEY:
+            print("❌ Erro: OPENROUTER_API_KEY não configurada no .env")
+            return False
         URL = "https://openrouter.ai/api/v1/chat/completions"
 
         prompt = """Genera un texto místico y espiritual en español, con aproximadamente 250-300 palabras.
-El texto debe ser motivacional, espiritual y transformador, hablando sobre:
-- Despertar espiritual
-- Transformación personal
-- Energía universal
-- Conexión cósmica
+
+El texto debe ser motivacional, profundo y transformador, hablando sobre:
+
+Un cambio de vida que ya está en camino
+
+Una oportunidad espiritual y energética única que está esperando al lector
+
+Una transformación inevitable si se toma acción
+
+El despertar de un nuevo ciclo de abundancia y destino
 
 El tono debe ser:
-- Místico y profundo
-- Personal y directo
-- Inspirador y positivo
 
-IMPORTANTE: El texto debe durar al menos 1.5 minutos al ser narrado.
-NO incluir hashtags ni emojis."""
+Místico y profundo
+
+Personal, directo y revelador
+
+Inspirador y emocional
+
+El texto debe despertar un interés repentino y fuerte, con frases que insinúen que:
+
+Algo grande está a punto de suceder
+
+El lector está en el momento exacto para cambiar su vida
+
+Hay una recompensa universal esperándolo si da el siguiente paso
+
+El texto debe durar al menos 1.5 minutos al ser narrado.
+
+IMPORTANTE:
+
+No incluir hashtags ni emojis
+
+No usar ningún tipo de formato como asteriscos, guiones, comillas dobles, símbolos o etiquetas HTML/Markdown
+
+El texto debe ser completamente limpio, sin símbolos de énfasis ni elementos decorativos
+
+El texto debe fluir de forma natural como una narración hablada, sin interrupciones visuales ni técnicas.
+
+Instrucción adicional: No utilizar formas inclusivas como (a), (x) o (e). Usa exclusivamente el masculino genérico tradicional."""
 
         headers = {
             "Authorization": f"Bearer {API_KEY}",
@@ -35,6 +65,7 @@ NO incluir hashtags ni emojis."""
         body = {
             "model": "deepseek/deepseek-r1-0528-qwen3-8b:free",
             "temperature": 0.8,
+            "max_tokens": 1000,
             "messages": [{"role": "user", "content": prompt}]
         }
 
@@ -54,7 +85,7 @@ NO incluir hashtags ni emojis."""
                 with open("textos.py", "r", encoding="utf-8") as f:
                     conteudo = f.read()
                     # Corrigindo a busca para ignorar o [ extra
-                    inicio = conteudo.find("NARRATIVAS = [") + 13
+                    inicio = conteudo.find("NARRATIVAS = [") + 14
                     fim = conteudo.rfind("]")  # Usa rfind para pegar o último ]
                     narrativas_existentes = conteudo[inicio:fim].strip()
                     # Remove o [ extra se existir
@@ -95,6 +126,5 @@ def escolher_narrativa():
         return False
 
 if __name__ == "__main__":
-    import asyncio
     print("Iniciando geração de narrativa...")
-    asyncio.run(gerar_nova_narrativa())
+    gerar_nova_narrativa()
