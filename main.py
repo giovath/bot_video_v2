@@ -1,4 +1,5 @@
 from moviepy import VideoFileClip, concatenate_videoclips, TextClip, ImageClip, CompositeVideoClip, AudioFileClip, ColorClip
+from moviepy.video import fx
 import edge_tts
 from gtts import gTTS
 import asyncio
@@ -246,26 +247,62 @@ for i, palavra_visivel in enumerate(palavras_filtradas):
     if i < 8:
         print(f"P{i+1}: '{palavras_filtradas[i]:12s}' | Duracao: {duracao_clip:.3f}s | Peso: {pesos[i]:5.1f}")
 
-# Cria um fundo preto com a duração total
-#background = ColorClip(size=(1080, 1920), color=(0,0,0))
-#background = background.with_duration(audio_clip.duration)
-
+# ========== BACKGROUND COM ROTACAO DE IMAGENS ==========
 image_dir = os.path.join(os.path.dirname(__file__), "imagens_geradas")
-images = [f for f in os.listdir(image_dir) if os.path.isfile(os.path.join(image_dir, f))]  # Lista apenas arquivos
+images = [f for f in os.listdir(image_dir) if os.path.isfile(os.path.join(image_dir, f))]
 
 if not images:
     print("ERRO: Nenhuma imagem encontrada na pasta 'imagens_geradas'")
     raise FileNotFoundError("Pasta imagens_geradas vazia")
 
-caminho_imagem = os.path.join(image_dir, images[0])  # Pega o primeiro arquivo
-print(f"Verificando imagem em: {caminho_imagem}")
-print(f"Diretório atual: {os.getcwd()}")
-print(f"Arquivo existe? {os.path.exists(caminho_imagem)}")
-background = criar_background(caminho_imagem, audio_clip.duration)
+# Define quantas imagens usar (max 5, ou total disponivel)
+num_imagens_background = min(len(images), 5)
+imagens_selecionadas = images[:num_imagens_background]
 
-# Aplica Ken Burns Effect ao background
-background = apply_ken_burns_effect(background, audio_clip.duration)
-# Combina o fundo com os clips de texto
+print(f"\nConfigurando background com {num_imagens_background} imagens...")
+print(f"Imagens selecionadas: {imagens_selecionadas}")
+
+# Duracao por imagem
+duracao_por_imagem = duracao_total / num_imagens_background
+tempo_transicao = 0.8  # Duracao da transicao em segundos
+
+print(f"Duracao por imagem: {duracao_por_imagem:.1f}s")
+print(f"Tempo de transicao: {tempo_transicao}s\n")
+
+# Cria clips de background para cada imagem
+background_clips = []
+current_bg_time = 0
+
+for idx, imagem_name in enumerate(imagens_selecionadas):
+    caminho_imagem = os.path.join(image_dir, imagem_name)
+    
+    # Carrega imagem
+    img_clip = ImageClip(caminho_imagem).resized(width=1080, height=1920)
+    img_clip = img_clip.with_duration(duracao_por_imagem + tempo_transicao)  # Mais tempo para transicao
+    
+    # Aplica Ken Burns effect
+    img_clip = apply_ken_burns_effect(img_clip, duracao_por_imagem + tempo_transicao)
+    
+    # Fade in na primeira, fade out na transicao
+    if idx == 0:
+        # Primeira imagem: fade in rapido
+        img_clip = img_clip.with_start(current_bg_time)
+        img_clip = img_clip.with_effects([fx.FadeIn(0.5)])
+    else:
+        # Outras imagens: fade in e fade out para transicao suave
+        img_clip = img_clip.with_start(current_bg_time - tempo_transicao / 2)
+        img_clip = img_clip.with_effects([fx.FadeIn(tempo_transicao / 2), fx.FadeOut(tempo_transicao / 2)])
+    
+    background_clips.append(img_clip)
+    current_bg_time += duracao_por_imagem
+    print(f"Imagem {idx + 1}: '{imagem_name}' | Inicio: {img_clip.start:.1f}s | Duracao: {img_clip.duration:.1f}s")
+
+# Compoe todos os backgrounds
+background = CompositeVideoClip(background_clips, size=(1080, 1920))
+background = background.with_duration(duracao_total)
+
+# Move a primeira imagem para utilizadas (como antes)
+caminho_primeira_imagem = os.path.join(image_dir, imagens_selecionadas[0])
 final_clip = CompositeVideoClip([background] + clips)
 
 # Configura a duração exata e o áudio
@@ -274,7 +311,7 @@ final_clip = final_clip.with_audio(audio_clip)
 
 # Move a imagem para a pasta de utilizadas após gerar o vídeo
 from gera_imagem import move_to_used
-move_to_used(caminho_imagem)
+move_to_used(caminho_primeira_imagem)
 
 # Pasta onde quer salvar
 pasta_saida = os.path.dirname(__file__)
