@@ -65,7 +65,7 @@ Instrucción adicional: No utilizar formas inclusivas como (a), (x) o (e). Usa e
         body = {
             "model": "deepseek/deepseek-r1-0528-qwen3-8b:free",
             "temperature": 0.8,
-            "max_tokens": 1000,
+            "max_tokens": 600,
             "messages": [{"role": "user", "content": prompt}]
         }
 

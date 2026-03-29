@@ -347,7 +347,25 @@ La decisión es tuya. El destino aguarda pacientemente a que te decidas a dar el
 
 Este es el comienzo de un nuevo ciclo en tu vida, un ciclo de prosperidad y realización que te llevará a cumplir tu propósito más elevado. Confía en ti mismo, confía en el universo, y verás cómo todo lo que necesitas se despliega frente a ti de forma milagrosa.
 
-Sintonízate con la energía que te rodea, escucha la voz de tu intuición y déjate guiar por la luz que brilla en tu interior. El universo entero conspira a tu favor, solo falta que tú des el primer paso hacia la transformación que te aguarda. ¡El momento es ahora!"""
+Sintonízate con la energía que te rodea, escucha la voz de tu intuición y déjate guiar por la luz que brilla en tu interior. El universo entero conspira a tu favor, solo falta que tú des el primer paso hacia la transformación que te aguarda. ¡El momento es ahora!""",
+    
+    """En lo profundo de tu ser, una transformación está en marcha. Puedes sentirlo en el aire, en cada latido de tu corazón, en cada susurro del viento. Una oportunidad única y poderosa está esperando por ti, una oportunidad de crecimiento espiritual y energético que te llevará a un nuevo nivel de conciencia y conexión con el universo.
+
+No hay coincidencias en la vida, solo sincronicidades que nos guían hacia nuestro destino. Y en este preciso momento, estás en el umbral de un nuevo ciclo de abundancia y prosperidad. Todo lo que necesitas hacer es dar el siguiente paso, confiar en tu intuición y seguir la luz que brilla en tu interior.
+
+El universo está conspirando a tu favor, alineando todas las fuerzas cósmicas para ayudarte a manifestar tus sueños más profundos. Pero solo tú tienes el poder de materializar esa energía y convertirla en realidad. El cambio está llegando, la transformación es inevitable si te atreves a abrir tu corazón y permitir que la magia fluya a través de ti.
+
+No temas lo desconocido, abraza la oportunidad que se presenta ante ti. Recuerda, cada desafío es una puerta hacia un nuevo comienzo. Confía en ti mismo, confía en el universo y prepárate para recibir la recompensa universal que te espera al otro lado. Tu vida está a punto de cambiar para siempre. ¡Bienvenido al despertar de tu destino!""",
+    
+    """En el momento presente, en el instante en que tus ojos encuentran estas palabras, la energía del universo conspira a tu favor. Un cambio de vida está en camino, una oportunidad única se abre ante ti. Es tiempo de despertar, de alzar la mirada hacia el horizonte de posibilidades infinitas que se despliega ante ti.
+
+Siente en lo más profundo de tu ser la llamada de la transformación, la certeza de que estás listo para dar el siguiente paso en tu camino espiritual. El destino te aguarda con los brazos abiertos, la abundancia fluye hacia ti en una danza cósmica de amor y armonía.
+
+No temas dar el salto hacia lo desconocido, hacia la nueva versión de ti mismo que espera emerger. Confía en la sabiduría interna que guía tus pasos, en la fuerza imparable que te impulsa hacia la grandeza. El universo te sostiene, te impulsa, te nutre con su energía sanadora y transformadora.
+
+Abraza con valentía este nuevo ciclo de tu existencia, deja atrás las limitaciones del pasado y abraza la plenitud del presente. Tu corazón late al ritmo del universo, tu alma se funde con la esencia divina que todo lo permea.
+
+El momento es ahora, la oportunidad es única, tu transformación es inevitable si tomas acción. ¡Despierta, querido ser de luz, y déjate guiar por el camino de la abundancia y el destino que te aguarda con amor infinito!"""
 ]
 
 def escolher_narrativa():
