@@ -5,6 +5,7 @@ from gtts import gTTS
 import asyncio
 import time
 from textos import escolher_narrativa
+from descricoes import escolher_descricao
 import os
 from datetime import datetime
 import re
@@ -14,6 +15,22 @@ import warnings
 
 # Desabilitar avisos de SSL (para fallback se necessário)
 warnings.filterwarnings('ignore', message='Unverified HTTPS request')
+
+def salvar_descricao_txt(caminho_video):
+    try:
+        descricao = escolher_descricao()
+        
+        # Remove extensão (.mp4)
+        nome_base = os.path.splitext(caminho_video)[0]
+        caminho_txt = nome_base + ".txt"
+        
+        with open(caminho_txt, "w", encoding="utf-8") as f:
+            f.write(descricao)
+        
+        print(f"📝 Descrição salva: {caminho_txt}")
+        
+    except Exception as e:
+        print(f"[!] Erro ao salvar descrição: {e}")
 
 def criar_background(imagem_path, duracao):
     """Cria o background do vídeo a partir de uma imagem"""
@@ -334,6 +351,9 @@ try:
                              remove_temp=True,
                              audio=True)
     print(f"Vídeo gerado com sucesso: {caminho_saida}")
+    
+    # 🔥 AQUI entra a geração do TXT
+    salvar_descricao_txt(caminho_saida)
 except Exception as e:
     print(f"Erro ao gerar vídeo: {str(e)}")
     import traceback

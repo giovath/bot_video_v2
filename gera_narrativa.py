@@ -15,47 +15,59 @@ def gerar_nova_narrativa():
             return False
         URL = "https://openrouter.ai/api/v1/chat/completions"
 
-        prompt = """Genera un texto místico y espiritual en español, con aproximadamente 250-300 palabras.
+        prompt = """Genera un texto corto en español, con tono místico, emocional y natural, diseñado para generar curiosidad, conexión y acción.
 
-El texto debe ser motivacional, profundo y transformador, hablando sobre:
+        Extensión: 80 a 110 palabras.
 
-Un cambio de vida que ya está en camino
+        El texto debe sentirse como un mensaje personal e intrigante, no como un anuncio ni como un guion estructurado.
 
-Una oportunidad espiritual y energética única que está esperando al lector
+        Debe conectar con personas que sienten que pueden mejorar su situación, avanzar en su vida o descubrir nuevas oportunidades.
 
-Una transformación inevitable si se toma acción
+        Estructura (de forma natural, sin que se note):
 
-El despertar de un nuevo ciclo de abundancia y destino
+        * Inicio con identificación o sensación de búsqueda o cambio
+        * Introducir que no es casualidad que esté viendo esto
+        * Sugerir que existe algo que no todos están viendo
+        * Crear contraste sutil: ignorar mantiene todo igual, actuar genera cambio
+        * Hacer sentir que el mensaje es directo y personal
+        * Incluir una acción simple para interactuar (comentar una palabra en mayúsculas)
+        * Cerrar dejando una sensación abierta, como si faltara algo por descubrir
 
-El tono debe ser:
+        Estilo:
 
-Místico y profundo
+        * Fluido como narración hablada
+        * Natural y directo
+        * Frases relativamente cortas
+        * Sin exageración ni dramatismo excesivo
+        * Sin parecer lista ni estructura técnica
 
-Personal, directo y revelador
+        Variación obligatoria:
 
-Inspirador y emocional
+        Cada texto debe variar en:
 
-El texto debe despertar un interés repentino y fuerte, con frases que insinúen que:
+        * la forma de iniciar
+        * las palabras utilizadas
+        * la palabra del CTA (ej: QUIERO, LISTO, AHORA, CAMBIO, RENACER)
+        * la forma del cierre
 
-Algo grande está a punto de suceder
+        Evitar:
 
-El lector está en el momento exacto para cambiar su vida
+        * preguntas directas al usuario
+        * frases motivacionales genéricas
+        * lenguaje espiritual cliché
+        * explicaciones largas
+        * cerrar completamente la idea
+        * tono de venta
 
-Hay una recompensa universal esperándolo si da el siguiente paso
+        No usar hashtags, emojis, comillas ni símbolos.
 
-El texto debe durar al menos 1.5 minutos al ser narrado.
+        Objetivo final:
 
-IMPORTANTE:
+        El lector debe sentir que esto llegó a él por una razón,
+        que puede perder algo si lo ignora,
+        y que necesita interactuar o descubrir qué sigue."""
 
-No incluir hashtags ni emojis
 
-No usar ningún tipo de formato como asteriscos, guiones, comillas dobles, símbolos o etiquetas HTML/Markdown
-
-El texto debe ser completamente limpio, sin símbolos de énfasis ni elementos decorativos
-
-El texto debe fluir de forma natural como una narración hablada, sin interrupciones visuales ni técnicas.
-
-Instrucción adicional: No utilizar formas inclusivas como (a), (x) o (e). Usa exclusivamente el masculino genérico tradicional."""
 
         headers = {
             "Authorization": f"Bearer {API_KEY}",
@@ -63,19 +75,14 @@ Instrucción adicional: No utilizar formas inclusivas como (a), (x) o (e). Usa e
         }
 
         body = {
-            "model": "deepseek/deepseek-r1-0528-qwen3-8b:free",
+            "model": "openrouter/auto",
             "temperature": 0.8,
-            "max_tokens": 600,
+            "max_tokens": 200,
             "messages": [{"role": "user", "content": prompt}]
         }
 
-        print("Tentando gerar narrativa com Deepseek...")
+        print("Gerando narrativa com OpenRouter Auto...")
         response = requests.post(URL, headers=headers, json=body)
-
-        if response.status_code != 200:
-            print(f"Deepseek falhou (status: {response.status_code}), tentando GPT-3.5...")
-            body["model"] = "openai/gpt-3.5-turbo"
-            response = requests.post(URL, headers=headers, json=body)
 
         if response.status_code == 200:
             nova_narrativa = response.json()["choices"][0]["message"]["content"].strip()
